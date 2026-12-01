@@ -1,20 +1,15 @@
 // Towns or regions the app covers.
 // Adding a town means adding an entry here and deploying.
 
-import type { Area } from '@odormap/common';
+import type { Area, Polygon } from '@odormap/common';
+import { backaTopola, noviSad, zrenjanin } from './area-boundaries.js';
 
 export const AREAS: Area[] = [
   {
     areaId: 'backa-topola',
     name: 'Bačka Topola',
-    // A rough box around the municipality and its villages.
-    // TODO: replace with the real municipal boundary.
-    boundary: [
-      { lat: 45.7, lon: 19.4 },
-      { lat: 46.0, lon: 19.4 },
-      { lat: 46.0, lon: 19.9 },
-      { lat: 45.7, lon: 19.9 },
-    ],
+    // The real boundary of the municipality, with its villages.
+    boundary: toPolygon(backaTopola),
     languages: ['sr', 'hu'],
     timezone: 'Europe/Belgrade',
     active: true,
@@ -22,14 +17,8 @@ export const AREAS: Area[] = [
   {
     areaId: 'novi-sad',
     name: 'Novi Sad',
-    // A rough box around the city and the villages of the city area (Futog, Kać, Kovilj, ...).
-    // TODO: replace with the real boundary.
-    boundary: [
-      { lat: 45.13, lon: 19.6 },
-      { lat: 45.4, lon: 19.6 },
-      { lat: 45.4, lon: 20.05 },
-      { lat: 45.13, lon: 20.05 },
-    ],
+    // The real boundary of the city, with its villages.
+    boundary: toPolygon(noviSad),
     languages: ['sr', 'hu'],
     timezone: 'Europe/Belgrade',
     active: true,
@@ -37,19 +26,17 @@ export const AREAS: Area[] = [
   {
     areaId: 'zrenjanin',
     name: 'Zrenjanin',
-    // A rough box around the city and its villages.
-    // TODO: replace with the real municipal boundary.
-    boundary: [
-      { lat: 45.15, lon: 20.15 },
-      { lat: 45.6, lon: 20.15 },
-      { lat: 45.6, lon: 20.75 },
-      { lat: 45.15, lon: 20.75 },
-    ],
+    // The real boundary of the city, with its villages.
+    boundary: toPolygon(zrenjanin),
     languages: ['sr', 'hu'],
     timezone: 'Europe/Belgrade',
     active: true,
   },
 ];
+
+function toPolygon(points: [number, number][]): Polygon {
+  return points.map(([lat, lon]) => ({ lat, lon }));
+}
 
 export function getArea(areaId: string): Area | undefined {
   return AREAS.find((area) => area.areaId === areaId);

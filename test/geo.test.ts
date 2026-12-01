@@ -13,7 +13,17 @@ describe('findAreaFor', () => {
     expect(findAreaFor({ lat: 45.3816, lon: 20.3903 }, AREAS)?.areaId).toBe('zrenjanin');
   });
 
-  it('gives every place at most one area (the boxes do not overlap)', () => {
+  it('puts villages in the right area', () => {
+    expect(findAreaFor({ lat: 45.9081, lon: 19.4483 }, AREAS)?.areaId).toBe('backa-topola'); // Pačir
+    expect(findAreaFor({ lat: 45.2467, lon: 19.879 }, AREAS)?.areaId).toBe('novi-sad'); // Petrovaradin
+    expect(findAreaFor({ lat: 45.4383, lon: 20.3 }, AREAS)?.areaId).toBe('zrenjanin'); // Elemir
+  });
+
+  it('leaves out a neighbouring municipality that the old box covered', () => {
+    expect(findAreaFor({ lat: 45.7072, lon: 19.6658 }, AREAS)).toBeUndefined(); // Mali Iđoš
+  });
+
+  it('gives every place at most one area (the areas do not overlap)', () => {
     const corners = AREAS.flatMap((area) => area.boundary);
     for (const corner of corners) {
       const inside = AREAS.filter((area) => findAreaFor(corner, [area]));
